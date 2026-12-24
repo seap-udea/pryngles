@@ -215,9 +215,9 @@ In order to characterize the radiation-matter interaction on each discrete unit 
    "d_int","float","Distance of the Spangle to the intersection.","Length units"
    "asp_int","float","Effective area of the spangle with respect to the intersection perspective.","Area units"
    "z_cen_int","float","z-coordinate of the center of the body to which the spangle belongs in the intersection system.","Length units"
-   "hidden_by_int","str","Indicates which body intersects the observer or light coming to a Spangle (in the intersection system context).","Body name (``pr.Body.name``)"
-   "transit_over_int","str","Indicates which body is intersected by the Spangle (is transiting over) (in the intersection system context).","Body name (``pr.Body.name``)"
-   "string_int","str","Temporal string related to the intersection.","Arbitrary string"
+   "hidden_mask_int","int","Bitmask of the bodies hiding the spangle (in the intersection system context). Bit ``i`` corresponds to the ``i``-th body of the spangler; see ``Spangler.body_bit``.","dimensionless (bitmask)"
+   "transit_mask_int","int","Bitmask of the bodies the spangle is transiting over (in the intersection system context).","dimensionless (bitmask)"
+   "transit_rho_int","float","Distance from the spangle to the center of the last body it transits over, in units of that body's scale, rounded to 4 significant figures (``NaN`` if not transiting) (in the intersection system context).","dimensionless"
    "center_obs","list, `array`","Center of the body in the observer system.","[x, y, z] (length units)"
    "x_obs, y_obs, z_obs","float","Cartesian coordinates of the spangle in the observer system.","Length units"
    "ns_obs","list, `array`","Unitary vector normal to the spangle, calculated in the class, in the observer system.","[x, y, z] (unit vector)"
@@ -230,8 +230,9 @@ In order to characterize the radiation-matter interaction on each discrete unit 
    "d_obs","float","Distance of the Spangle to the observer.","Length units"
    "asp_obs","float","Effective area of the spangle with respect to the observer perspective.","Area units"
    "z_cen_obs","float","z-coordinate of the center of the body to which the spangle belongs in the observer system.","Length units"
-   "hidden_by_obs","str","Indicates which body intersects the observer or light coming to a Spangle (in the observer system context).","Body name (``pr.Body.name``)"
-   "transit_over_obs","str","Indicates which body is intersected by the Spangle (is transiting over) (in the observer system context).","Body name (``pr.Body.name``)"
+   "hidden_mask_obs","int","Bitmask of the bodies hiding the spangle (in the observer system context). Bit ``i`` corresponds to the ``i``-th body of the spangler; see ``Spangler.body_bit``.","dimensionless (bitmask)"
+   "transit_mask_obs","int","Bitmask of the bodies the spangle is transiting over (in the observer system context).","dimensionless (bitmask)"
+   "transit_rho_obs","float","Distance from the spangle to the center of the last body it transits over, in units of that body's scale, rounded to 4 significant figures (``NaN`` if not transiting) (in the observer system context).","dimensionless"
    "beta_loc","float","Beta angle that rotates the local scattering plane to the planetary scattering plane.","radians"
    "center_luz","list, `array`","Center of the body in the light-source system.","[x, y, z] (length units)"
    "x_luz, y_luz, z_luz","float","Cartesian coordinates of the spangle in the light-source system (calculated in the class).","Length units"
@@ -245,12 +246,13 @@ In order to characterize the radiation-matter interaction on each discrete unit 
    "d_luz","float","Distance of the Spangle to the light-source.","Length units"
    "asp_luz","float","Effective area of the spangle with respect to the light-source perspective.","Area units"
    "z_cen_luz","float","z-coordinate of the center of the body to which the spangle belongs in the light-source system.","Length units"
-   "hidden_by_luz","str","Indicates which body intersects the observer or light coming to a Spangle (in the light-source system context).","Body name (string)"
-   "transit_over_luz","str","Indicates which body is intersected by the Spangle (is transiting over) (in the light-source system context).","Body name (string)"
+   "hidden_mask_luz","int","Bitmask of the bodies hiding the spangle (in the light-source system context). Bit ``i`` corresponds to the ``i``-th body of the spangler; see ``Spangler.body_bit``.","dimensionless (bitmask)"
+   "transit_mask_luz","int","Bitmask of the bodies the spangle is transiting over (in the light-source system context).","dimensionless (bitmask)"
+   "transit_rho_luz","float","Distance from the spangle to the center of the last body it transits over, in units of that body's scale, rounded to 4 significant figures (``NaN`` if not transiting) (in the light-source system context).","dimensionless"
    "azim_obs_luz","float","Difference between the azimuth of the observer over the spangle and that of the light-source.","radians"
    "asp","float","Effective area of the spangle in 3D.","Area units"
    "dsp","float","Effective diameter of spangle, :math:`d_{sp} = 2 \sqrt{(a_{sp} / \pi)}`.","Length units"
-   "scatterer","str","Hash (identifier) of the scatterer used for this spangle.","Hash string (:any:`scatterer.SCATTERER`)"
+   "scatterer","str","Hash (identifier) of the scatterer used for this spangle.","Hash string (:any:`scatterer.Scatterer`)"
    "albedo_gray_normal","float","Wavelength-independent normal albedo.","dimensionless (0 to 1)"
    "albedo_gray_spherical","float","Wavelength-independent spherical albedo.","dimensionless (0 to 1)"
    "tau_gray_optical","float","Wavelength-independent optical depth.","dimensionless (non-negative)"
@@ -277,6 +279,12 @@ In order to characterize the radiation-matter interaction on each discrete unit 
    "reflected_flux","float","Reflected Flux from the spangle towards the observer","Normalized Flux units"
    "transit_flux","float","Flux blocked from the star during transit","Normalized Flux units"
    "thermal_flux","float","Thermal Emission Flux from the spangle towards the observer","Normalized Flux units"
+
+.. autodata:: pryngles.consts.SPANGLER_VEC_GROUPS
+   :no-value:
+
+.. autoclass:: pryngles.consts.SpanglerVectorAccessor
+
 
 Body Constants
 ^^^^^^^^^^^^^^^^^^^^
